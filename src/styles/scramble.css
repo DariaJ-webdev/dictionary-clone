@@ -1,0 +1,159 @@
+.word__scramble {
+    /* Card Styling */
+    background: linear-gradient(135deg, hsl(257, 59%, 23%), hsl(259, 29%, 68%));
+    width: 90%;
+    max-width: 500px; 
+    margin: 20px auto; 
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); 
+    
+    color: white;    
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); 
+}
+    
+.message {
+    width: 300px;
+    height: 100px;
+    background: #333;
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    box-shadow: 2px 3px 20px 0px #d0d0d0;
+}
+    
+.message p {
+    color: #fff;
+    font-weight: 600;
+    font-size: 20px;
+}
+        
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f3f3f3;
+    padding: 50px 0px;
+    width: 100%;
+    position: relative;
+    border-radius: 20px;
+}
+    
+.board {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}    
+        
+.square__bg {
+    background: #cfcfcf;
+    width: 30px;
+    height: 40px;
+    font-size: 18px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+    font-weight: 600;
+    border-radius: 5px; /* Matches the card style */
+}
+
+.word-space {
+  width: 15px;
+  height: 40px;
+}
+                 
+.scrambled__word {
+    font-size: 18px;
+    color: black;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5rem; /* Reduced for better readability */
+    margin: 20px 0;
+}
+        
+.field {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+}
+        
+.field input {
+    width: 70%;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.field input:focus {
+    box-shadow: 0 0 5px hsla(257, 51%, 44%, 1); 
+}
+            
+.field button {
+    width: 30%;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    margin-left: 10px;
+    transition: all 0.3s ease; /* For smooth hover effects */
+}
+
+.field button.enter {
+    background: hsl(257, 42%, 47%);
+    color: #333;
+}
+
+.field button.enter:hover {
+    background: hsl(257, 42%, 47%);
+    transform: scale(1.05); /* Scales up on hover */
+}
+
+.start__game {
+    margin-top: 20px;
+    background: hsl(149, 97%, 39%);
+    color: #333;
+    padding: 15px 30px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.start__game:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.start__game.new {
+    position: relative;
+    margin-top: 10px;
+    background: hsl(149, 97%, 39%);
+}

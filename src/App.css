@@ -1,38 +1,146 @@
-.App {
+*{
+  font-family:'Roboto', sans-serif;
+  font-size: 1rem;
+  box-sizing:border-box;
+  padding:0;
+  margin:0;
+}
+
+.reference__container{
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  padding:20px;
+  border-radius:10px;
+  box-shadow: 5px 5px 5px hsla(0, 0%, 0%, 0.3);
+  width:100%;
+}
+
+.dictionary, 
+.thesaurus, 
+.fa-book, 
+.fa-book-open{
+  font-size: 2rem;
+  font-weight: 700;
+  color: hsl(240, 64%, 34%);
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.row{
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  justify-content: center; 
+  gap:20px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.reference__search-container {
+  margin-top: 20px; 
+  width: 100%;
+}
+
+.search-box{
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  width: 100%;
+  gap: 10px;
+  position:relative;
 }
 
-.App-link {
-  color: #61dafb;
+.clear-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-35%);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.clear-btn {
+  background: transparent;
+  border: none;
+  color: #555;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-left: -30px;
+  padding: 0;
+  position: relative;
+  top: 2px;
+  transition: color 0.2s ease;
+}
+
+.clear-btn:hover {
+  color: #000;
+}
+
+.clear-btn:focus {
+  outline: none;
+  color: #222;
+}
+
+
+.search-box input{
+  width: 100%;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  font-size: 1.25rem;
   }
-  to {
-    transform: rotate(360deg);
-  }
+
+.btn {
+  position: relative;
+  color:white;
+  border-radius: 15px;
+  border:none;
+  padding:16px;
+  cursor: pointer;
+  outline-offset: 4px;
+  transition: all 250ms;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transform: translateY(0);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+
+}
+
+.btn-text {
+  position: relative;
+  z-index: 2;
+}
+
+
+.btn:active {
+  transform: translateY(2px);
+  transition: transform 34ms;
+}
+
+
+.btn:active  {
+  transform: translateY(12px);
+  transition:
+    transform
+    34ms
+    cubic-bezier(.3, .7, .4, 1);
+}
+
+
+.btn:hover {
+  filter: brightness(1.5);
+  
+}
+
+.define{
+  background-color: hsl(21, 96%, 46%);
+}
+
+.relate{
+  background-color: hsl(240, 96%, 28%);
+}
+
+.games-container {
+  display:flex;
+  flex-direction: row;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin: 0 auto;
 }
