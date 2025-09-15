@@ -157,3 +157,77 @@ h1 {
     margin-top: 10px;
     background: hsl(149, 97%, 39%);
 }
+
+.board {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.word-hint {
+  font-size: 0.9rem;
+  color: #110369;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.attempts-hint {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.field button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+
+
+@media (max-width: 600px) {
+  .word__scramble {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .message {
+    width: 90%;
+    height: auto;
+    padding: 10px;
+    font-size: 1rem;
+  }
+
+  .square__bg {
+    width: 24px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .scrambled__word {
+    font-size: 16px;
+    letter-spacing: 0.3rem;
+    text-align: center;
+    word-break: keep-all;
+  }
+
+  .field {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .field input,
+  .field button {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .start__game {
+    width: 100%;
+    padding: 12px;
+  }
+}

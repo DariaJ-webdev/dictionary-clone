@@ -17,7 +17,12 @@ const Related = ({ word }) => {
         );
         const result = await response.json();
 
-        if (Array.isArray(result) && result.length > 0 && typeof result[0] === 'object' && (result[0].meta.syns || result[0].meta.ants)) {
+        if (
+          Array.isArray(result) &&
+          result.length > 0 &&
+          typeof result[0] === 'object' &&
+          (result[0].meta?.syns || result[0].meta?.ants)
+        ) {
           setData(result);
           setError(null);
         } else {
@@ -34,42 +39,64 @@ const Related = ({ word }) => {
     fetchRelated();
   }, [word]);
 
+  const posEmojiMap = {
+    noun: '📘',
+    verb: '🏃',
+    adjective: '🎨',
+    adverb: '🚀',
+    pronoun: '🤵🏾',
+    conjunction: '🔗',
+    preposition: '📍',
+    interjection: '💥',
+    article: '📰',
+    synonyms: '🫱🏾‍🫲🏾',
+    antonyms: '🆚',
+  };
+
   return (
     <React.Fragment>
       {loading && <p className="loading">Loading related words...</p>}
       <div className="related-container">
         {error && <p className="error">{error}</p>}
         {data &&
-          data.map((entry, index) => (
+          data.map((entry) => (
             <div key={entry.meta.id} className="entry">
               <h2>{entry.meta.id}</h2>
-              <p><strong>Part of Speech:</strong> {entry.fl}</p>
+              <p>
+                <strong>Part of Speech:</strong>{' '}
+                {posEmojiMap[entry.fl?.toLowerCase()] || '📚'} {entry.fl}
+              </p>
 
-              {/* Display Synonyms */}
+              {/* Synonyms */}
               {entry.meta.syns && entry.meta.syns.length > 0 && (
                 <div>
-                  <h3>Synonyms:</h3>
+                  <p>
+                    <strong>Synonyms:</strong> {posEmojiMap.synonyms}
+                  </p>
                   <ul>
-                    {entry.meta.syns.map((syn, i) => (
-                      <li key={i}>{syn.join(', ')}</li>
+                    {entry.meta.syns.map((group, i) => (
+                      <li key={i}>{group.join(', ')}</li>
                     ))}
                   </ul>
                 </div>
               )}
 
-              {/* Display Antonyms */}
+              {/* Antonyms */}
               {entry.meta.ants && entry.meta.ants.length > 0 && (
                 <div>
-                  <h3>Antonyms:</h3>
+                  <p>
+                    <strong>Antonyms:</strong> {posEmojiMap.antonyms}
+                  </p>
                   <ul>
-                    {entry.meta.ants.map((ant, i) => (
-                      <li key={i}>{ant.join(', ')}</li>
+                    {entry.meta.ants.map((group, i) => (
+                      <li key={i}>{group.join(', ')}</li>
                     ))}
                   </ul>
                 </div>
               )}
 
-              {entry.hwi.prs && entry.hwi.prs[0].sound && (
+              {/* Audio */}
+              {entry.hwi?.prs?.[0]?.sound?.audio && (
                 <audio controls>
                   <source
                     src={`https://media.merriam-webster.com/audio/prons/en/us/mp3/${entry.hwi.prs[0].sound.audio.charAt(0)}/${entry.hwi.prs[0].sound.audio}.mp3`}

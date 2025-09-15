@@ -36,6 +36,19 @@ const Meaning = ({ word }) => {
     fetchMeaning();
   }, [word]);
 
+  const posEmojiMap = {
+  noun: '📘',
+  verb: '🏃',
+  adjective: '🎨',
+  adverb: '🚀',
+  pronoun: '🤵🏾',
+  conjunction: '🔗',
+  preposition: '📍',
+  interjection: '💥',
+  article: '📰',
+};
+
+
   return (
     <React.Fragment>
       {loading && <p className="loading">Loading definition...</p>}
@@ -45,7 +58,7 @@ const Meaning = ({ word }) => {
           data.map((entry, index) => (
             <div key={entry.meta.id} className="entry">
               <h2>{entry.meta.id}</h2>
-              <p><strong>Part of Speech:</strong> {entry.fl}</p>
+              <p><strong>Part of Speech:</strong>{' '} {posEmojiMap[entry.fl.toLowerCase()] || '📚'} {entry.fl}</p>
               <ul>
                 {entry.shortdef.map((def, i) => (
                   <li key={i}>{def}</li>
