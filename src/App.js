@@ -5,6 +5,7 @@ import Meaning from './Components/Meaning';
 import Related from  './Components/Related';
 import React, {useState} from 'react';
 import WordScramble from './Components/Word-scramble';
+import Oracle from './Components/Oracle';
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -65,8 +66,8 @@ function App() {
         <Related word={submittedWord} />
       )}
       <div className="games-container">
-        <WordScramble />
-        
+        <div className="game-box"><WordScramble /></div>
+        <div className="game-box"><Oracle /></div>
         {/* You can add another game component here */}
       </div>
     </div>
