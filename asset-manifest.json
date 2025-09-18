@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/dictionary-clone/static/css/main.72984ac0.css",
+    "main.js": "/dictionary-clone/static/js/main.d1b610ec.js",
+    "static/js/453.c35bb79a.chunk.js": "/dictionary-clone/static/js/453.c35bb79a.chunk.js",
+    "static/media/personalBrandLogo.png": "/dictionary-clone/static/media/personalBrandLogo.74891e12b4197c3f9dfd.png",
+    "index.html": "/dictionary-clone/index.html",
+    "main.72984ac0.css.map": "/dictionary-clone/static/css/main.72984ac0.css.map",
+    "main.d1b610ec.js.map": "/dictionary-clone/static/js/main.d1b610ec.js.map",
+    "453.c35bb79a.chunk.js.map": "/dictionary-clone/static/js/453.c35bb79a.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.72984ac0.css",
+    "static/js/main.d1b610ec.js"
+  ]
+}
