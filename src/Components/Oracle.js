@@ -68,10 +68,10 @@ function Oracle() {
         <input
           type="text"
           className="question"
-          placeholder="Ask your question"
+          placeholder="Ask your yes/no question"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
-          aria-label="Ask your question"
+          aria-label="Ask your yes/no question"
         />
         <button
           className="oracle__shake"

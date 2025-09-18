@@ -6,6 +6,12 @@
   margin:0;
 }
 
+.App {
+  background: linear-gradient(to bottom right, #fdf6f0, #f0f4fd);
+  min-height: 100vh;
+}
+
+
 .reference__container{
   display:flex;
   flex-direction: column;
@@ -14,11 +20,19 @@
   border-radius:10px;
   box-shadow: 5px 5px 5px hsla(0, 0%, 0%, 0.3);
   width:100%;
+  
 }
 
-.dictionary, 
+.dictionary,
+.fa-book {
+  font-size: 2rem;
+  font-weight: 700;
+  color:hsl(21, 96%, 46%);
+  text-align: center;
+}
+
+
 .thesaurus, 
-.fa-book, 
 .fa-book-open{
   font-size: 2rem;
   font-weight: 700;
@@ -28,10 +42,54 @@
 
 .row{
   display: flex;
-  justify-content: center; 
-  gap:20px;
+  flex-direction:row;
+  justify-content: space-between; 
+  align-items:center;
   width: 100%;
-  max-width: 600px;
+  max-width: none;
+  padding: 0 20px;
+}
+
+.logo {
+  flex-shrink: 0; 
+}
+
+.logo img{
+  height:100px;
+  width:auto;
+  filter: grayscale(100%)  brightness(50%) contrast(25%);
+  
+}
+
+.developer{
+  text-align:center;
+}
+
+ a {
+  text-decoration: none;
+  color:hsl(0, 1%, 27%);
+  position:relative;
+  cursor:pointer;
+  font-weight:700;
+  font-size: 1.25rem;
+  padding-bottom:3px;
+  
+}
+
+a::after{
+  content:'';
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  width:0;
+  height:3.5px;
+  background-color:hsl(0, 1%, 27%);
+  transition: width 0.3s ease-out; 
+}
+
+a:hover::after{
+  width:100%;
+
 }
 
 .reference__search-container {
@@ -161,6 +219,16 @@
     flex-direction: column;
     align-items: center;
     gap: 30px; 
+  }
+   .row {
+      flex-wrap: wrap; 
+      justify-content: center; 
+      gap: 10px; 
+  }
+
+  .logo, .reference__dict, .reference__thesa {
+      flex-basis: auto; 
+      max-width: 100%; 
   }
 }
 
